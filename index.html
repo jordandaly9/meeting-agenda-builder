@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting Agenda Builder</title>
+<style>
+body{font-family:Arial;background:#f0fdf4;padding:25px}
+main{max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#15803d;color:white;border:0;cursor:pointer}
+li{padding:12px;background:#dcfce7;margin:9px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Meeting Agenda Builder</h1>
+<input id="meeting" placeholder="Meeting title">
+<input id="topic" placeholder="Agenda topic">
+<input id="duration" type="number" min="1" step="1" placeholder="Duration in minutes">
+<button id="add">Add Agenda Topic</button>
+<h3 id="summary">Total Topics: 0 | Total Time: 0 minutes</h3>
+<ol id="list"></ol>
+<button id="copy">Copy Meeting Agenda</button>
+<p id="message"></p>
+</main>
+<script>
+const meeting=document.getElementById("meeting");
+const topic=document.getElementById("topic");
+const duration=document.getElementById("duration");
+const list=document.getElementById("list");
+const summary=document.getElementById("summary");
+const message=document.getElementById("message");
+let topics=[];
+
+function render(){
+list.innerHTML="";
+let total=0;
+topics.forEach((item,index)=>{
+total+=item.duration;
+const li=document.createElement("li");
+li.textContent=item.topic+" — "+item.duration+" minutes ";
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+topics.splice(index,1);
+render();
+};
+li.append(del);
+list.append(li);
+});
+summary.textContent="Total Topics: "+topics.length+
+" | Total Time: "+total+" minutes";
+}
+document.getElementById("add").onclick=()=>{
+const name=topic.value.trim();
+const minutes=Number(duration.value);
+if(!name||duration.value===""||
+!Number.isInteger(minutes)||minutes<1){
+alert("Enter a valid topic and duration.");
+return;
+}
+topics.push({topic:name,duration:minutes});
+topic.value="";
+duration.value="";
+render();
+};
+document.getElementById("copy").onclick=async()=>{
+const text=(meeting.value||"Meeting Agenda")+"\n"+
+topics.map((item,i)=>(i+1)+". "+item.topic+
+" ("+item.duration+" minutes)").join("\n");
+try{
+await navigator.clipboard.writeText(text);
+message.textContent="Agenda copied successfully.";
+}catch(e){
+message.textContent="Clipboard unavailable.";
+}
+};
+render();
+</script>
+</main>
+</body>
+</html>
