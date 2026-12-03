@@ -10,3 +10,5 @@ A simple application for organizing meeting topics.
 
 ## Purpose
 To help users prepare organized meetings.
+## Usage
+Prepare meeting topics in advance and keep discussions organized.
