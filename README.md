@@ -12,3 +12,5 @@ A simple application for organizing meeting topics.
 To help users prepare organized meetings.
 ## Usage
 Prepare meeting topics in advance and keep discussions organized.
+## Project Goals
+Support awareness of daily hydration habits.
