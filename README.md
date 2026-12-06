@@ -14,3 +14,6 @@ To help users prepare organized meetings.
 Prepare meeting topics in advance and keep discussions organized.
 ## Project Goals
 Support awareness of daily hydration habits.
+## Key Benefits
+- Clear discussion points
+- Better meeting preparation
