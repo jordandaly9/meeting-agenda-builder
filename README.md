@@ -19,3 +19,5 @@ Support awareness of daily hydration habits.
 - Better meeting preparation
 ## Future Improvements
 - Add reusable meeting agenda templates.
+## Usage Tips
+Share the meeting agenda with participants in advance.
