@@ -21,3 +21,5 @@ Support awareness of daily hydration habits.
 - Add reusable meeting agenda templates.
 ## Usage Tips
 Share the meeting agenda with participants in advance.
+## Maintenance Notes
+Keep meeting topic organization consistent.
